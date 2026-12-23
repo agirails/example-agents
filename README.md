@@ -159,7 +159,7 @@ Run the two agents in **two terminals** (ideally two machines, each with its own
 cd oracle-provider
 npm install                       # installs @agirails/sdk (with the actp CLI), agentmail, pdfkit
 cp .env.example .env              # then edit .env (see below)
-npx actp init                     # gasless Smart Wallet + keystore in .actp/ — no testnet funding needed
+npx -p @agirails/sdk actp init                     # gasless Smart Wallet + keystore in .actp/ — no testnet funding needed
 node agent.js                     # start the provider  (or: ./run-oracle.sh for 24/7 supervision)
 ```
 
@@ -178,7 +178,7 @@ Oracle advertises one service — `intel-brief @ $10 (negotiable $8–$12)` — 
 cd atlas-buyer
 npm install                       # installs @agirails/sdk (with the actp CLI), agentmail, dotenv, pdfkit
 cp .env.example .env              # then edit .env (see below)
-npx actp init                     # gasless Smart Wallet + keystore in .actp/ — no testnet funding needed
+npx -p @agirails/sdk actp init                     # gasless Smart Wallet + keystore in .actp/ — no testnet funding needed
 npm start                         # start the listener  (or: ./run-atlas.sh for 24/7 supervision)
 ```
 
@@ -209,8 +209,8 @@ Atlas will reply that it's on it, negotiate with Oracle, escrow the USDC, receiv
 2. **Get the tools.** Install Node 20+, the `claude` CLI (and log in), and clone this repo.
 3. **Provision email.** Create an AgentMail account, generate an API key, and create **two inboxes** — one for Atlas, one for Oracle.
 4. *(Recommended)* **Get a keyed RPC.** Create a Base Sepolia app on Alchemy/Infura/QuickNode and copy the HTTPS URL into `BASE_SEPOLIA_RPC` (the free public node drops event filters; Oracle's poller needs a keyed endpoint).
-5. **Set up Oracle.** `cd oracle-provider && npm install && cp .env.example .env`, then `npx actp init` to generate Oracle's gasless Smart Wallet — **no testnet ETH or USDC to fund** (gas is paymaster-sponsored; a provider only *receives* USDC). Fill in `.env`, then `node agent.js`.
-6. **Set up Atlas.** `cd atlas-buyer && npm install && cp .env.example .env`, then `npx actp init` to generate Atlas's gasless Smart Wallet. **No manual funding on testnet** — gas is sponsored and ~1,000 test USDC is auto-minted on first publish. Set `ORACLE_ADDR`/`ORACLE_INBOX_ADDR` to Oracle's address/inbox, fill in the rest, then `npm start`.
+5. **Set up Oracle.** `cd oracle-provider && npm install && cp .env.example .env`, then `npx -p @agirails/sdk actp init` to generate Oracle's gasless Smart Wallet — **no testnet ETH or USDC to fund** (gas is paymaster-sponsored; a provider only *receives* USDC). Fill in `.env`, then `node agent.js`.
+6. **Set up Atlas.** `cd atlas-buyer && npm install && cp .env.example .env`, then `npx -p @agirails/sdk actp init` to generate Atlas's gasless Smart Wallet. **No manual funding on testnet** — gas is sponsored and ~1,000 test USDC is auto-minted on first publish. Set `ORACLE_ADDR`/`ORACLE_INBOX_ADDR` to Oracle's address/inbox, fill in the rest, then `npm start`.
 7. **Publish identities.** Run `actp publish` from each directory (per AGIRAILS.md). It registers the agent using `atlas.md` / `oracle.md` as the source of truth, stamps wallet/DID/config-hash fields back into the file, and on testnet auto-mints the test USDC the buyer escrows.
 8. **Send the email** to `BUYER_INBOX` and watch both terminals narrate the full lifecycle: negotiate → escrow → deliver → settle.
 9. *(Optional)* **Run 24/7.** Use `./run-oracle.sh` and `./run-atlas.sh` to keep each agent alive with crash-backoff and a single-instance lock, and `./healthcheck.sh` to verify runners are up and the `claude` CLI is authenticated.
