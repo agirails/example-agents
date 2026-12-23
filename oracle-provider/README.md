@@ -225,7 +225,7 @@ Requirements:
 npm install
 
 # 2. Generate Oracle's gasless wallet/keystore (per AGIRAILS.md onboarding)
-npx actp init
+npx -p @agirails/sdk actp init
 
 # 3. Configure
 cp .env.example .env

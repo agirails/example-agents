@@ -195,7 +195,7 @@ Install and configure:
 ```bash
 cd atlas-buyer
 npm install
-npx actp init                 # gasless Smart Wallet + keystore (per AGIRAILS.md)
+npx -p @agirails/sdk actp init                 # gasless Smart Wallet + keystore (per AGIRAILS.md)
 cp .env.example .env          # then fill in ORACLE_ADDR, BUYER_WALLET, the two
                               # inboxes, and AGENTMAIL_API_KEY
 ```
